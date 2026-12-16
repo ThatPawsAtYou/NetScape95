@@ -168,7 +168,7 @@ function StartFlag() {
 }
 
 function LogoMark({ small = false }) {
-  return <img className={`logo-mark${small ? ' logo-mark-small' : ''}`} src="/netscape-mark.svg" alt="" />;
+  return <img className={`logo-mark${small ? ' logo-mark-small' : ''}`} src={`${import.meta.env.BASE_URL}netscape-mark.svg`} alt="" />;
 }
 
 function DesktopIcon({ icon: Icon, label, accent, onClick }) {
