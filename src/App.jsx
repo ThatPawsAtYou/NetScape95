@@ -504,6 +504,26 @@ function ExternalSurface({ tab, active, electron, registerSurface, onMeta, onLoa
   }, [registerSurface, tab.id]);
 
   useEffect(() => {
+    if (!electron || !active || !ref.current || typeof ResizeObserver === 'undefined') return undefined;
+    const view = ref.current;
+    const container = view.parentElement;
+    if (!container) return undefined;
+
+    const syncViewSize = () => {
+      const { width, height } = container.getBoundingClientRect();
+      if (width <= 0 || height <= 0) return;
+      // Electron webview guests can retain their initial intrinsic height after
+      // docking/resizing. Write the real viewport bounds so the whole page paints.
+      view.style.width = `${Math.ceil(width)}px`;
+      view.style.height = `${Math.ceil(height)}px`;
+    };
+    const observer = new ResizeObserver(syncViewSize);
+    observer.observe(container);
+    syncViewSize();
+    return () => observer.disconnect();
+  }, [active, electron]);
+
+  useEffect(() => {
     if (!electron || !ref.current) return undefined;
     const view = ref.current;
     const send = (event) => onMeta(tab.id, { url: event.url });

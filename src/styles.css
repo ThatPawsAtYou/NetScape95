@@ -342,7 +342,18 @@ button:disabled { cursor: not-allowed !important; opacity: .48; }
 }
 .internal-surface, .web-surface { position: absolute; inset: 0; overflow: auto; }
 .internal-surface-active { display: block; }
-.webview-content, .iframe-content { width: 100%; height: 100%; display: block; border: 0; background: #fff; }
+.iframe-content { width: 100%; height: 100%; display: block; border: 0; background: #fff; }
+.webview-content {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  border: 0;
+  background: #fff;
+}
 .web-surface { background: white; }
 .preview-note { position: absolute; right: 13px; bottom: 13px; max-width: min(510px, calc(100% - 26px)); min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 10px; color: #52616a; background: rgba(246,246,239,.97); border: 1px solid #b4b5ae; box-shadow: 2px 2px 0 rgba(0,0,0,.13); font: 10px/1.4 Tahoma, 'Segoe UI', sans-serif; }
 .preview-note > svg { flex: 0 0 auto; color: #5f7d8d; }
