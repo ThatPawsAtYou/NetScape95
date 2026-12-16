@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# generated web bundles and installers
+dist/
+release/
+
+# local tooling / build caches
+.vite/
+.eslintcache
+*.log
+.DS_Store
+Thumbs.db
+
+# Electron local profile
+electron-profile/
