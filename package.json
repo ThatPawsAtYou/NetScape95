@@ -55,8 +55,7 @@
             "x64"
           ]
         }
-      ],
-      "publisherName": "NetScape 95"
+      ]
     },
     "nsis": {
       "oneClick": false,
