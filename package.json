@@ -1,6 +1,6 @@
 {
   "name": "netscape95",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "NetScape 95 — ретро-браузер на Chromium в духе Windows 95",
   "author": "ThatPawsAtYou",
@@ -8,7 +8,7 @@
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/verify-electron-assets.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "electron:dev": "concurrently -k \"vite --host 0.0.0.0\" \"wait-on http://127.0.0.1:5173 && electron .\"",
     "electron:start": "electron .",
