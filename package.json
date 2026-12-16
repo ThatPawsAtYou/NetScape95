@@ -12,7 +12,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "electron:dev": "concurrently -k \"vite --host 0.0.0.0\" \"wait-on http://127.0.0.1:5173 && electron .\"",
     "electron:start": "electron .",
-    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:win": "npm run build && electron-builder --win nsis portable --x64",
     "dist:win:dir": "npm run build && electron-builder --win dir --x64",
     "dist:linux": "npm run build && electron-builder --linux AppImage --x64"
   },
@@ -54,10 +54,17 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
     "nsis": {
+      "artifactName": "NetScape95-${version}-${arch}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "perMachine": false,
@@ -78,6 +85,9 @@
         "en_US"
       ],
       "uninstallerSidebar": "build/installer-sidebar.bmp"
+    },
+    "portable": {
+      "artifactName": "NetScape95-${version}-${arch}-portable.${ext}"
     },
     "linux": {
       "icon": "build/icons",

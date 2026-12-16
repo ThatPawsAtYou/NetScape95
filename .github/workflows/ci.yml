@@ -26,7 +26,7 @@ jobs:
         run: npm run build
 
   windows:
-    name: Package Windows installer
+    name: Package Windows downloads
     runs-on: windows-latest
     steps:
       - name: Check out source
@@ -40,10 +40,10 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Build production UI
         run: npm run build
-      - name: Package Windows setup
+      - name: Package Windows setup and portable EXE
         shell: pwsh
         run: |
-          $output = & npx electron-builder --win nsis --x64 --publish never 2>&1
+          $output = & npx electron-builder --win nsis portable --x64 --publish never 2>&1
           $exitCode = $LASTEXITCODE
           $output | ForEach-Object { Write-Output $_ }
           if ($exitCode -ne 0) {
@@ -53,7 +53,7 @@ jobs:
             Write-Output "::error title=electron-builder::$details"
             exit $exitCode
           }
-      - name: Upload installer artifact
+      - name: Upload Windows downloads artifact
         uses: actions/upload-artifact@v4
         with:
           name: NetScape95-Windows-x64
