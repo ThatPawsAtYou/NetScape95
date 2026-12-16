@@ -3,17 +3,25 @@ name: Windows release
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing GitHub Release tag to upload Windows builds to (for example, v1.0.0)
+        required: true
+        type: string
 
 permissions:
   contents: write
 
 jobs:
   windows-installer:
-    name: Build and publish Windows setup
+    name: Build and publish Windows downloads
     runs-on: windows-latest
     steps:
-      - name: Check out tagged source
+      - name: Check out source
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -21,14 +29,18 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-      - name: Build Chromium browser installer
+      - name: Build Windows setup and portable EXE
         run: npm run dist:win -- --publish never
-      - name: Upload setup to this GitHub Release
+      - name: Upload Windows downloads to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
         shell: pwsh
         run: |
-          $asset = Get-ChildItem -Path release -Filter '*.exe' | Select-Object -First 1
-          if (-not $asset) { throw 'Windows setup was not produced.' }
-          gh release upload $env:RELEASE_TAG $asset.FullName --clobber --repo $env:GITHUB_REPOSITORY
+          $assets = @(Get-ChildItem -Path release -Filter '*.exe')
+          if ($assets.Count -lt 2) { throw 'Both the Windows setup and portable EXE must be produced.' }
+          $assets | ForEach-Object { Write-Output "Release asset: $($_.Name)" }
+          $assetPaths = @($assets | ForEach-Object { $_.FullName })
+          $arguments = @('release', 'upload', $env:RELEASE_TAG) + $assetPaths + @('--clobber', '--repo', $env:GITHUB_REPOSITORY)
+          & gh @arguments
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

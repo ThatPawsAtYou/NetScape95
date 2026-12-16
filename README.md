@@ -19,7 +19,7 @@
 
 NetScape 95 — настольный браузер с характером старого Windows: бирюзовый рабочий стол, выпуклые серые панели, синие заголовки окон и собственная стартовая страница. Внутри — Electron и движок Chromium, снаружи — аккуратная ретро-эстетика, которую приятно не закрывать.
 
-> **Сейчас:** интерфейс можно посмотреть в браузерном демо ниже. Полноценная версия для Windows собирается в `.exe` с помощью GitHub Actions после публикации GitHub Release; готовый установщик появится во вкладке [Releases](https://github.com/ThatPawsAtYou/NetScape95/releases).
+> **Windows x64:** установщик и portable-версия доступны во вкладке [Releases](https://github.com/ThatPawsAtYou/NetScape95/releases). Установщик проведёт через выбор папки и создание ярлыков; portable `.exe` запускается без установки.
 
 ### Что уже есть
 
@@ -43,7 +43,10 @@ NetScape 95 — настольный браузер с характером ст
 
 ### Windows
 
-Откройте [Releases](https://github.com/ThatPawsAtYou/NetScape95/releases) и скачайте `NetScape95-<версия>-x64.exe`. Установщик позволяет выбрать папку, создаёт ярлык и предлагает запустить браузер после установки.
+Откройте [Releases](https://github.com/ThatPawsAtYou/NetScape95/releases) и выберите подходящий файл:
+
+- `NetScape95-<версия>-x64.exe` — установщик с выбором папки и созданием ярлыков.
+- `NetScape95-<версия>-x64-portable.exe` — portable-версия, запускается без установки.
 
 ### Запуск демо и разработка
 
@@ -74,7 +77,7 @@ npm run dist:win
 
 1. Обновите `version` в `package.json`.
 2. Создайте GitHub Release по тегу версии, например `v1.0.1`.
-3. Workflow `Windows release` соберёт Windows x64 setup и приложит `.exe` к этому Release.
+3. Workflow `Windows release` соберёт Windows x64 установщик и portable `.exe`, затем приложит оба файла к Release.
 
 Для публикации используется только `GITHUB_TOKEN` workflow — секреты разработчика в репозитории не нужны.
 
